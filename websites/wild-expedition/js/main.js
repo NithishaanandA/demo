@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     await wait(1800);
 
-    initializeMasterStoryTimeline();
+    initializeHeroSlideshow();
     initializeScrollReveals();
   }
 
@@ -102,15 +102,14 @@ document.addEventListener("DOMContentLoaded", () => {
   ================================================== */
 
   function initializeHeroParallax() {
-    if (!presentationStage || !bgImg1) return;
+    if (!presentationStage) return;
 
     let mouseX = 0;
     let mouseY = 0;
     let animationFrame = null;
 
     presentationStage.addEventListener("mousemove", (event) => {
-      // Only apply parallax while in scene 1
-      if (window.scrollY > (trackWrapper?.offsetTop || 0) + window.innerHeight * 0.8) return;
+      if (window.scrollY > window.innerHeight * 0.8) return;
 
       const rect = presentationStage.getBoundingClientRect();
       const mousePositionX = (event.clientX - rect.left) / rect.width;
@@ -122,321 +121,219 @@ document.addEventListener("DOMContentLoaded", () => {
       if (animationFrame !== null) return;
 
       animationFrame = requestAnimationFrame(() => {
-        bgImg1.style.translate = `${mouseX}px ${mouseY}px`;
+        const activeImg = bgSlides[currentSlide]?.querySelector(".story-bg-img");
+        if (activeImg) {
+          activeImg.style.translate = `${mouseX}px ${mouseY}px`;
+        }
         animationFrame = null;
       });
     });
 
     presentationStage.addEventListener("mouseleave", () => {
-      bgImg1.style.translate = "0px 0px";
+      bgSlides.forEach((slide) => {
+        const img = slide?.querySelector(".story-bg-img");
+        if (img) img.style.translate = "0px 0px";
+      });
     });
   }
 
   /* ==================================================
-     05. MASTER CINEMATIC SCROLL TIMELINE (GTA VI STYLE)
-     Choreographed 3-Scene Pinned Runway with Seamless
-     Handoff to the #expeditions grid
+     05. HERO CINEMATIC SLIDESHOW
+     3-Slide Documentary Showcase with Auto-Advance,
+     Pause-on-Hover, Nav Arrows, Swipe, & Keyboard
   ================================================== */
 
-  let masterStoryScrollTrigger = null;
+  let currentSlide = 0;
+  let slideTimer = null;
+  const SLIDE_DURATION = 3000; // 3 seconds duration
+  let slideStartTime = 0;
+  let isSlidePaused = false;
+  let progressAnimFrame = null;
 
-  function initializeMasterStoryTimeline() {
-    if (!window.gsap || !window.ScrollTrigger) {
-      console.warn("GSAP or ScrollTrigger is unavailable.");
-      return;
-    }
+  const bgSlides = [
+    document.querySelector("#story-bg-1"),
+    document.querySelector("#story-bg-2"),
+    document.querySelector("#story-bg-3"),
+  ];
 
-    if (!trackWrapper || !presentationStage || !fg1 || !fg2 || !fg3) {
-      console.warn("Required cinematic story elements are missing.");
-      return;
-    }
+  const fgScenes = [
+    document.querySelector("#story-fg-1"),
+    document.querySelector("#story-fg-2"),
+    document.querySelector("#story-fg-3"),
+  ];
 
-    gsap.registerPlugin(ScrollTrigger);
+  const prevArrow = document.querySelector("#hero-prev");
+  const nextArrow = document.querySelector("#hero-next");
+  const progressFill = document.querySelector("#hero-progress-fill");
+  const slideCounterEl = document.querySelector("#hero-slide-counter") || document.querySelector("#scene-counter-display");
+  const pills = Array.from(document.querySelectorAll(".scene-progress-pills .progress-pill"));
 
-    /* ------------------------------------------
-       REDUCED MOTION CHECK
-    ------------------------------------------ */
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      gsap.set([fg1, fg2, fg3], { opacity: 1, y: 0, pointerEvents: "auto" });
-      gsap.set([bg1, bg2, bg3], { opacity: 1, scale: 1 });
-      return;
-    }
+  function goToSlide(index) {
+    if (index < 0) index = bgSlides.length - 1;
+    if (index >= bgSlides.length) index = 0;
 
-    /* ------------------------------------------
-       SET INITIAL STATES
-    ------------------------------------------ */
-    // Scene 1 is visible by default
-    gsap.set(bg1, { opacity: 1 });
-    gsap.set(bgImg1, { scale: 1.06 });
-    gsap.set(fg1, { opacity: 1, y: 0, pointerEvents: "auto" });
+    currentSlide = index;
 
-    // Scene 2 & 3 start hidden
-    gsap.set(bg2, { opacity: 0 });
-    gsap.set(bgImg2, { scale: 1.05 });
-    gsap.set(fg2, { opacity: 0, y: 40, pointerEvents: "none" });
-
-    gsap.set(bg3, { opacity: 0 });
-    gsap.set(bgImg3, { scale: 1.05 });
-    gsap.set(fg3, { opacity: 0, y: 40, pointerEvents: "none" });
-
-    /* ------------------------------------------
-       MASTER TIMELINE (Total Duration = 10.0 units)
-       Scrubbed across the height of trackWrapper
-       Balanced, dynamic documentary pacing
-    ------------------------------------------ */
-    const storyTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: trackWrapper,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1.1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          updateSceneProgress(self.progress);
-          if (self.progress <= 0.05) {
-            gsap.set(fg1, { opacity: 1, y: 0, pointerEvents: "auto" });
-            gsap.set(bg1, { opacity: 1 });
-            gsap.set(bg2, { opacity: 0 });
-            gsap.set(bg3, { opacity: 0 });
-            gsap.set([fg2, fg3], { pointerEvents: "none" });
-          }
-        },
-      },
+    // Toggle background slides
+    bgSlides.forEach((slide, i) => {
+      if (!slide) return;
+      if (i === currentSlide) {
+        slide.classList.add("is-active");
+      } else {
+        slide.classList.remove("is-active");
+      }
     });
 
-    masterStoryScrollTrigger = storyTimeline.scrollTrigger;
+    // Toggle foreground scenes
+    fgScenes.forEach((scene, i) => {
+      if (!scene) return;
+      if (i === currentSlide) {
+        scene.classList.add("is-active");
+      } else {
+        scene.classList.remove("is-active");
+      }
+    });
 
-    /* --------------------------------------------------
-       SCENE 1 (0% – 25% Scroll Progress, Time: 0.0 -> 2.8)
-    -------------------------------------------------- */
-    // Slow de-scale on tiger hero image from 1.06 to 1.0
-    storyTimeline.to(
-      bgImg1,
-      {
-        scale: 1.0,
-        ease: "none",
-        duration: 2.0,
-      },
-      0
-    );
-
-    // Active Plateau 1: Hold foreground 1 visible until time 1.8
-    // Exit Scene 1: time 1.8 -> 2.8 (smooth 1.0s fade out)
-    storyTimeline.to(
-      fg1,
-      {
-        opacity: 0,
-        y: -30,
-        ease: "power1.inOut",
-        duration: 1.0,
-        onComplete: () => {
-          fg1.style.pointerEvents = "none";
-        },
-        onReverseComplete: () => {
-          fg1.style.pointerEvents = "auto";
-        },
-      },
-      1.8
-    );
-
-    storyTimeline.to(
-      bg1,
-      {
-        opacity: 0,
-        ease: "power1.inOut",
-        duration: 1.0,
-      },
-      1.8
-    );
-
-    /* --------------------------------------------------
-       SCENE 2 (25% – 60% Scroll Progress, Time: 1.8 -> 6.3)
-       Crisp, balanced reading hold without lingering
-    -------------------------------------------------- */
-    // Enter Scene 2 Background: time 1.8 -> 2.9
-    storyTimeline.to(
-      bg2,
-      {
-        opacity: 1,
-        ease: "none",
-        duration: 1.1,
-      },
-      1.8
-    );
-
-    storyTimeline.to(
-      bgImg2,
-      {
-        scale: 1.0,
-        ease: "none",
-        duration: 1.6,
-      },
-      1.8
-    );
-
-    // Enter Scene 2 Foreground: time 2.0 -> 3.1
-    storyTimeline.to(
-      fg2,
-      {
-        opacity: 1,
-        y: 0,
-        ease: "power2.out",
-        duration: 1.1,
-        onStart: () => {
-          fg2.style.pointerEvents = "auto";
-        },
-        onReverseComplete: () => {
-          fg2.style.pointerEvents = "none";
-        },
-      },
-      2.0
-    );
-
-    // ACTIVE PLATEAU 2: BALANCED READING HOLD
-    // Holds steady from time 3.1 to 5.2 (2.1 units - comfortable, does not linger)
-
-    // TRANSITION SCENE 2 -> SCENE 3 (SMOOTH & MEASURED CROSSFADE)
-    // Exit Scene 2: time 5.2 -> 6.3 (duration 1.1s, smooth power1.inOut)
-    storyTimeline.to(
-      fg2,
-      {
-        opacity: 0,
-        y: -25,
-        ease: "power1.inOut",
-        duration: 1.1,
-        onComplete: () => {
-          fg2.style.pointerEvents = "none";
-        },
-        onReverseComplete: () => {
-          fg2.style.pointerEvents = "auto";
-        },
-      },
-      5.2
-    );
-
-    storyTimeline.to(
-      bg2,
-      {
-        opacity: 0,
-        ease: "power1.inOut",
-        duration: 1.1,
-      },
-      5.2
-    );
-
-    /* --------------------------------------------------
-       SCENE 3 (60% – 100% Scroll Progress, Time: 5.2 -> 9.8)
-    -------------------------------------------------- */
-    // Enter Scene 3 Background: time 5.2 -> 6.4 (duration 1.2s)
-    storyTimeline.to(
-      bg3,
-      {
-        opacity: 1,
-        ease: "none",
-        duration: 1.2,
-      },
-      5.2
-    );
-
-    storyTimeline.to(
-      bgImg3,
-      {
-        scale: 1.0,
-        ease: "none",
-        duration: 1.6,
-      },
-      5.2
-    );
-
-    // Enter Scene 3 Foreground: time 5.4 -> 6.6 (duration 1.2s)
-    storyTimeline.to(
-      fg3,
-      {
-        opacity: 1,
-        y: 0,
-        ease: "power2.out",
-        duration: 1.2,
-        onStart: () => {
-          fg3.style.pointerEvents = "auto";
-        },
-        onReverseComplete: () => {
-          fg3.style.pointerEvents = "none";
-        },
-      },
-      5.4
-    );
-
-    // ACTIVE PLATEAU 3: Hold Scene 3 steady from time 6.6 to 8.6!
-    // Exit Scene 3 / Clean Hand-off into #expeditions:
-    // time 8.6 -> 9.8 (duration 1.2s):
-    storyTimeline.to(
-      fg3,
-      {
-        opacity: 0,
-        y: -30,
-        ease: "power2.in",
-        duration: 1.2,
-        onComplete: () => {
-          fg3.style.pointerEvents = "none";
-        },
-        onReverseComplete: () => {
-          fg3.style.pointerEvents = "auto";
-        },
-      },
-      8.6
-    );
-
-    ScrollTrigger.refresh();
-  }
-
-  /* ------------------------------------------
-     UPDATE ACTIVE SCENE PILL INDICATOR
-  ------------------------------------------ */
-  function updateSceneProgress(progress) {
-    let currentScene = 1;
-    if (progress >= 0.25 && progress < 0.60) {
-      currentScene = 2;
-    } else if (progress >= 0.60) {
-      currentScene = 3;
-    }
-
-    progressPills.forEach((pill) => {
-      const sceneIndex = parseInt(pill.dataset.scene, 10);
-      if (sceneIndex === currentScene) {
+    // Update progress pills
+    pills.forEach((pill, i) => {
+      if (i === currentSlide) {
         pill.classList.add("active");
       } else {
         pill.classList.remove("active");
       }
     });
 
-    const sceneCounter = document.querySelector("#scene-counter-display");
-    if (sceneCounter) {
-      sceneCounter.textContent = `0${currentScene} / 03`;
+    // Update slide counter display
+    if (slideCounterEl) {
+      slideCounterEl.textContent = `0${currentSlide + 1} / 03`;
+    }
+
+    // Reset and restart slide timer
+    startSlideTimer();
+  }
+
+  function nextSlide() {
+    goToSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    goToSlide(currentSlide - 1);
+  }
+
+  function startSlideTimer() {
+    cancelAnimationFrame(progressAnimFrame);
+    if (slideTimer) clearTimeout(slideTimer);
+
+    if (progressFill) progressFill.style.width = "0%";
+    slideStartTime = performance.now();
+    isSlidePaused = false;
+
+    function step(now) {
+      if (!isSlidePaused) {
+        const elapsed = now - slideStartTime;
+        const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+        if (progressFill) {
+          progressFill.style.width = `${pct}%`;
+        }
+
+        if (elapsed >= SLIDE_DURATION) {
+          nextSlide();
+          return;
+        }
+      }
+      progressAnimFrame = requestAnimationFrame(step);
+    }
+
+    progressAnimFrame = requestAnimationFrame(step);
+  }
+
+  function pauseSlideTimer() {
+    isSlidePaused = true;
+  }
+
+  function resumeSlideTimer() {
+    if (isSlidePaused) {
+      const currentPct = parseFloat(progressFill?.style.width || "0") / 100;
+      slideStartTime = performance.now() - (currentPct * SLIDE_DURATION);
+      isSlidePaused = false;
     }
   }
 
-  // Clickable pills to jump to corresponding scene
-  progressPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      if (!trackWrapper) return;
-      const sceneIndex = parseInt(pill.dataset.scene, 10);
-      const trackTop = trackWrapper.offsetTop;
-      const trackHeight = trackWrapper.offsetHeight - window.innerHeight;
+  function initializeHeroSlideshow() {
+    if (!presentationStage) return;
 
-      let targetScroll = trackTop;
-      if (sceneIndex === 2) {
-        targetScroll = trackTop + trackHeight * 0.42;
-      } else if (sceneIndex === 3) {
-        targetScroll = trackTop + trackHeight * 0.76;
-      }
+    // Set initial active state
+    goToSlide(0);
 
-      window.scrollTo({
-        top: targetScroll,
-        behavior: "smooth",
+    // Navigation arrows
+    if (prevArrow) {
+      prevArrow.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        prevSlide();
+      });
+    }
+
+    if (nextArrow) {
+      nextArrow.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        nextSlide();
+      });
+    }
+
+    // Progress pills click
+    pills.forEach((pill, idx) => {
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        const slideIdx = pill.dataset.slide !== undefined ? parseInt(pill.dataset.slide, 10) : idx;
+        goToSlide(slideIdx);
       });
     });
-  });
+
+    // Hover pause / resume
+    presentationStage.addEventListener("mouseenter", pauseSlideTimer);
+    presentationStage.addEventListener("mouseleave", resumeSlideTimer);
+
+    // Mobile touch swipe gestures
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    presentationStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        pauseSlideTimer();
+      }
+    }, { passive: true });
+
+    presentationStage.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length === 1) {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+          if (deltaX < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        } else {
+          resumeSlideTimer();
+        }
+      }
+    }, { passive: true });
+
+    // Keyboard navigation when hero is in view
+    window.addEventListener("keydown", (e) => {
+      if (window.scrollY < window.innerHeight * 0.7) {
+        if (e.key === "ArrowLeft") {
+          prevSlide();
+        } else if (e.key === "ArrowRight") {
+          nextSlide();
+        }
+      }
+    });
+  }
 
   /* ==================================================
      06. CONTENT SCROLL REVEALS (ALL SUBSEQUENT SECTIONS)
@@ -670,6 +567,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = document.querySelector("#lightbox-next");
     const modalImg = document.querySelector("#lightbox-img");
     const modalTitle = document.querySelector("#lightbox-title");
+    const modalSub = document.querySelector("#lightbox-sub");
     const modalTag = document.querySelector("#lightbox-tag");
     const modalSpecies = document.querySelector("#lightbox-species");
     const modalDesc = document.querySelector("#lightbox-desc");
@@ -679,9 +577,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentLightboxIndex = 0;
 
+    const getVisibleItems = () => {
+      const visible = items.filter((item) => item.style.display !== "none");
+      return visible.length > 0 ? visible : items;
+    };
+
     const showLightboxItem = (index) => {
-      currentLightboxIndex = (index + items.length) % items.length;
-      const item = items[currentLightboxIndex];
+      const visibleItems = getVisibleItems();
+      if (visibleItems.length === 0) return;
+      currentLightboxIndex = (index + visibleItems.length) % visibleItems.length;
+      const item = visibleItems[currentLightboxIndex];
       const img = item.querySelector("img");
       const title = item.dataset.title || "";
       const species = item.dataset.species || "";
@@ -694,6 +599,9 @@ document.addEventListener("DOMContentLoaded", () => {
         modalImg.alt = img.alt || title;
       }
       if (modalTitle) modalTitle.textContent = title;
+      if (modalSub) {
+        modalSub.textContent = species ? `${species} · ${location}` : location;
+      }
       if (modalTag) modalTag.textContent = `${category.toUpperCase()} · ${location.toUpperCase()}`;
       if (modalSpecies) modalSpecies.textContent = species;
       if (modalDesc) modalDesc.textContent = caption;
@@ -707,9 +615,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    items.forEach((item, index) => {
+    items.forEach((item) => {
       item.addEventListener("click", () => {
-        showLightboxItem(index);
+        const visibleItems = getVisibleItems();
+        const clickedIndex = visibleItems.indexOf(item);
+        showLightboxItem(clickedIndex !== -1 ? clickedIndex : 0);
         modal.classList.add("is-active");
         document.body.style.overflow = "hidden";
       });
@@ -829,11 +739,8 @@ Looking forward to hearing from you!`;
   function initializeNavbarScroll() {
     if (!navbar) return;
     const handleScroll = () => {
-      const heroThreshold = trackWrapper
-        ? trackWrapper.offsetTop + trackWrapper.offsetHeight - window.innerHeight * 0.4
-        : window.innerHeight;
-
-      if (window.scrollY > heroThreshold) {
+      // Add scrolled glass backdrop once scrolled 80px down
+      if (window.scrollY > 80) {
         navbar.classList.add("is-scrolled");
       } else {
         navbar.classList.remove("is-scrolled");
@@ -902,22 +809,15 @@ Looking forward to hearing from you!`;
           if (history.replaceState) {
             history.replaceState(null, null, window.location.pathname + window.location.search);
           }
-          if (fg1) gsap.to(fg1, { opacity: 1, y: 0, duration: 0.35, overwrite: "auto" });
-          if (bg1) gsap.to(bg1, { opacity: 1, duration: 0.35, overwrite: "auto" });
-          if (fg2) gsap.to(fg2, { opacity: 0, y: 40, duration: 0.35, overwrite: "auto" });
-          if (fg3) gsap.to(fg3, { opacity: 0, y: 40, duration: 0.35, overwrite: "auto" });
-          if (bg2) gsap.to(bg2, { opacity: 0, duration: 0.35, overwrite: "auto" });
-          if (bg3) gsap.to(bg3, { opacity: 0, duration: 0.35, overwrite: "auto" });
-          updateSceneProgress(0);
+          goToSlide(0);
           updateNavActive("#home");
           return;
         }
 
         // Clicking The Philosophy
         if (href === "#world") {
-          const trackTop = trackWrapper ? trackWrapper.offsetTop : 0;
-          const trackHeight = trackWrapper ? (trackWrapper.offsetHeight - window.innerHeight) : 0;
-          window.scrollTo({ top: trackTop + trackHeight * 0.42, behavior: "smooth" });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          goToSlide(1);
           if (history.replaceState) history.replaceState(null, null, "#world");
           updateNavActive("#home");
           return;
@@ -926,73 +826,84 @@ Looking forward to hearing from you!`;
         // Other content sections
         const target = document.querySelector(href);
         if (target) {
-          const navOffset = 60;
+          const navOffset = 64;
           const targetY = target.offsetTop - navOffset;
           window.scrollTo({ top: targetY, behavior: "smooth" });
           if (history.replaceState) history.replaceState(null, null, href);
-          if (href === "#reviews" || href === "#pillars" || href === "#policy") {
-            updateNavActive("#reviews");
-          } else {
-            updateNavActive(href);
-          }
+          updateNavActive(href);
         }
       });
     });
 
-    // Content sections for Scroll Spy
+    // Content sections for Scroll Spy (ordered bottom-to-top)
     const spySections = [
-      { id: "#booking", el: document.querySelector("#booking") },
       { id: "#policy", el: document.querySelector("#policy") },
+      { id: "#booking", el: document.querySelector("#booking") },
       { id: "#reviews", el: document.querySelector("#reviews") },
-      { id: "#pillars", el: document.querySelector("#pillars") },
-      { id: "#mentors", el: document.querySelector("#mentors") },
       { id: "#gallery", el: document.querySelector("#gallery") },
       { id: "#expeditions", el: document.querySelector("#expeditions") },
+      { id: "#pillars", el: document.querySelector("#pillars") },
+      { id: "#mentors", el: document.querySelector("#mentors") },
     ];
 
     window.addEventListener("scroll", () => {
       const scrollPos = window.scrollY;
 
-      // 1. At or near top (Home intro scene)
+      // 1. At or near top (Home intro slideshow)
       if (scrollPos <= 80) {
         if (window.location.hash && history.replaceState) {
           history.replaceState(null, null, window.location.pathname + window.location.search);
         }
         updateNavActive("#home");
-        updateSceneProgress(0);
-        if (fg1) gsap.set(fg1, { opacity: 1, y: 0, pointerEvents: "auto" });
-        if (bg1) gsap.set(bg1, { opacity: 1 });
-        if (bg2) gsap.set(bg2, { opacity: 0 });
-        if (bg3) gsap.set(bg3, { opacity: 0 });
-        if (fg2) gsap.set(fg2, { opacity: 0, y: 40, pointerEvents: "none" });
-        if (fg3) gsap.set(fg3, { opacity: 0, y: 40, pointerEvents: "none" });
         return;
       }
 
-      // 2. Inside the Hero Pinned Track
-      const heroTrackEnd = trackWrapper
-        ? trackWrapper.offsetTop + trackWrapper.offsetHeight - window.innerHeight * 0.25
-        : 1000;
-      if (scrollPos < heroTrackEnd) {
-        updateNavActive("#home");
-        return;
-      }
-
-      // 3. Spy on sections below the hero (viewport-relative, zero offsetParent bugs)
+      // 2. Spy on sections below the hero
       for (const sec of spySections) {
         if (sec.el) {
           const rect = sec.el.getBoundingClientRect();
-          if (rect.top <= 160) {
-            if (sec.id === "#reviews" || sec.id === "#pillars" || sec.id === "#policy") {
-              updateNavActive("#reviews");
-            } else {
-              updateNavActive(sec.id);
-            }
+          if (rect.top <= 180) {
+            updateNavActive(sec.id);
             break;
           }
         }
       }
     }, { passive: true });
+  }
+
+  /* ==================================================
+     10. REVIEWS HORIZONTAL SCROLL TRACK
+  ================================================== */
+
+  function initializeReviewsScroll() {
+    const track = document.querySelector("#reviews-track") || document.querySelector(".reviews-grid");
+    const prevBtn = document.querySelector("#reviews-prev");
+    const nextBtn = document.querySelector("#reviews-next");
+
+    if (!track) return;
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        track.scrollBy({ left: -420, behavior: "smooth" });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        track.scrollBy({ left: 420, behavior: "smooth" });
+      });
+    }
+
+    // Allow horizontal wheel scroll across the reviews track
+    track.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey) {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if ((e.deltaY > 0 && track.scrollLeft < maxScroll - 5) || (e.deltaY < 0 && track.scrollLeft > 5)) {
+          e.preventDefault();
+          track.scrollBy({ left: e.deltaY * 1.5, behavior: "auto" });
+        }
+      }
+    }, { passive: false });
   }
 
   /* ==================================================
@@ -1006,6 +917,7 @@ Looking forward to hearing from you!`;
   initializeExpeditionTabs();
   initializeGallery();
   initializeBookingForm();
+  initializeReviewsScroll();
 
   startWebsite();
 });

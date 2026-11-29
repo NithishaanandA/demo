@@ -201,12 +201,27 @@ body.is-loaded .navbar {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 3.5px;
   color: var(--white);
   transition: opacity 0.3s ease;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.brand-logo {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+  transition: height 0.4s ease, transform 0.3s ease;
+}
+
+.navbar.is-scrolled .brand-logo {
+  height: 44px;
 }
 
 .brand:hover {
@@ -380,22 +395,25 @@ body.is-loaded .navbar {
 .story-scroll-track {
   position: relative;
   width: 100%;
-  height: 370vh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
   background: var(--forest-black);
 }
 
 @media (max-width: 768px) {
   .story-scroll-track {
-    height: 260vh;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
   }
 }
 
 .story-presentation-stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  height: 100%;
   overflow: hidden;
   isolation: isolate;
   background: var(--forest-black);
@@ -420,11 +438,21 @@ body.is-loaded .navbar {
   height: 100%;
   overflow: hidden;
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.45s;
   will-change: transform, opacity;
+  z-index: 1;
+}
+
+.story-bg-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
 }
 
 #story-bg-1 {
   opacity: 1;
+  visibility: visible;
 }
 
 .story-bg-img {
@@ -434,8 +462,13 @@ body.is-loaded .navbar {
   height: calc(100% + 50px);
   object-fit: cover;
   object-position: center 30%;
-  transform: scale(1.06);
+  transform: scale(1.0);
+  transition: transform 8s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
+}
+
+.story-bg-slide.is-active .story-bg-img {
+  transform: scale(1.06);
 }
 
 #story-bg-1 .story-bg-img {
@@ -496,20 +529,35 @@ body.is-loaded .navbar {
   display: flex;
   padding: 100px 6% 85px;
   opacity: 0;
-  transform: translateY(40px);
+  visibility: hidden;
+  transform: translateY(28px);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
   will-change: transform, opacity;
   pointer-events: none;
+  z-index: 1;
+}
+
+.story-fg-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  z-index: 2;
 }
 
 /* Scene 1: Cinematic Side-Docked Narrative Framing
    Left-safe zone (max-width: 420px) keeping the walking tiger 100% visible and unobstructed! */
 #story-fg-1 {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
   align-items: center;
   justify-content: flex-start;
   padding: 90px 7% 75px;
+}
+
+#story-fg-1.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* Scene 2: Frameless Editorial Safe Zone
@@ -1079,6 +1127,107 @@ body.is-loaded .navbar {
 }
 
 /* --------------------------------------------------
+   HERO SLIDESHOW NAVIGATION ARROWS & PROGRESS
+-------------------------------------------------- */
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 19, 15, 0.6);
+  border: 1px solid rgba(197, 166, 106, 0.35);
+  border-radius: 50%;
+  color: var(--warm-ivory);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  padding: 0;
+}
+
+.hero-arrow:hover {
+  background: rgba(197, 166, 106, 0.25);
+  border-color: var(--expedition-gold);
+  color: var(--expedition-gold);
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 6px 28px rgba(197, 166, 106, 0.4);
+}
+
+.hero-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.hero-arrow-prev {
+  left: 28px;
+}
+
+.hero-arrow-next {
+  right: 28px;
+}
+
+.hero-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--expedition-gold);
+  box-shadow: 0 0 10px rgba(197, 166, 106, 0.8);
+}
+
+@media (max-width: 900px) {
+  .hero-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .hero-arrow-prev {
+    left: 14px;
+  }
+  .hero-arrow-next {
+    right: 14px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-arrow {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+  .hero-arrow:hover {
+    transform: scale(1.06);
+  }
+  .hero-arrow-prev {
+    left: 16px;
+  }
+  .hero-arrow-next {
+    right: 16px;
+  }
+}
+
+/* --------------------------------------------------
    STAGE CONTROLS & HUD NAVIGATION
 -------------------------------------------------- */
 
@@ -1581,132 +1730,180 @@ body.is-loaded .navbar {
 
 .gallery-section {
   background:
-    radial-gradient(circle at 50% 10%, rgba(38, 59, 44, 0.25) 0%, transparent 60%),
-    var(--forest-black);
-  padding: 180px 8% 150px;
+    radial-gradient(circle at 50% 10%, rgba(25, 38, 28, 0.3) 0%, transparent 60%),
+    #080b09;
+  padding: 160px 8% 140px;
 }
 
 .gallery-filter-bar {
   display: flex;
-  gap: 14px;
-  margin-bottom: 40px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 52px;
   flex-wrap: wrap;
 }
 
 .gallery-filter-btn {
-  padding: 8px 18px;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  background: rgba(14, 19, 15, 0.65);
+  padding: 9px 20px;
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--text-muted);
-  border: 1px solid var(--border-forest);
-  border-radius: 20px;
+  color: rgba(216, 210, 194, 0.78);
+  border: 1px solid rgba(197, 166, 106, 0.24);
+  border-radius: 9999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 .gallery-filter-btn:hover {
   color: var(--white);
-  border-color: var(--border-gold);
+  border-color: var(--expedition-gold);
+  background: rgba(197, 166, 106, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(197, 166, 106, 0.25);
 }
 
 .gallery-filter-btn.active {
-  background: var(--expedition-gold);
   color: var(--forest-black);
+  background: var(--expedition-gold);
   border-color: var(--expedition-gold);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(197, 166, 106, 0.5);
+  transform: translateY(-2px);
 }
 
+/* Fluid Masonry Exhibition Wall (Natural Uncropped Aspect Ratios) */
 .gallery-mosaic {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  columns: 3 330px;
+  column-gap: 28px;
+  width: 100%;
 }
 
 .gallery-item {
   position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid rgba(197, 166, 106, 0.2);
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 28px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-column-break-inside: avoid;
   cursor: pointer;
-  background: #141c15;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gallery-item:hover {
-  transform: translateY(-6px);
-  border-color: rgba(197, 166, 106, 0.6);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(197, 166, 106, 0.15);
+  transform: translateY(-8px);
 }
 
+/* Museum Archival Mat & Frame (Uncropped, Natural Organic Flow) */
 .gallery-img-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
   overflow: hidden;
+  background-color: #0c110d;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(197, 166, 106, 0.22);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease, background-color 0.45s ease;
 }
-
-/* Clean uniform aspect ratio across all gallery items */
 
 .gallery-img-wrap img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.9s var(--ease-smooth);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.gallery-item:hover .gallery-img-wrap {
+  background-color: #111812;
+  border-color: rgba(197, 166, 106, 0.7);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(197, 166, 106, 0.28);
 }
 
 .gallery-item:hover .gallery-img-wrap img {
-  transform: scale(1.08);
+  transform: scale(1.025);
+  filter: brightness(1.06) contrast(1.03);
 }
 
-.gallery-hover-overlay {
+/* Subtle Ethereal Vignette on Hover */
+.gallery-img-wrap::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(8, 13, 9, 0.94) 0%, rgba(8, 13, 9, 0.4) 60%, transparent 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px;
-  opacity: 0.9;
-  transition: opacity 0.4s ease, background 0.4s ease;
+  inset: 10px;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 65%, rgba(6, 10, 7, 0.7) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  border-radius: 4px;
 }
 
-.gallery-item:hover .gallery-hover-overlay {
-  background: linear-gradient(0deg, rgba(8, 13, 9, 0.98) 0%, rgba(8, 13, 9, 0.6) 60%, transparent 100%);
+.gallery-item:hover .gallery-img-wrap::before {
+  opacity: 1;
 }
 
-.gallery-tag {
-  color: var(--expedition-gold);
-  font-size: 8px;
+/* Sleek Museum View Indicator */
+.gallery-img-wrap::after {
+  content: '✦ VIEW PRINT';
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  z-index: 2;
+  font-family: var(--font-primary);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 6px;
+  color: #ffffff;
+  background: rgba(12, 17, 13, 0.88);
+  border: 1px solid rgba(197, 166, 106, 0.55);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
-.gallery-hover-overlay h4 {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: var(--white);
-  line-height: 1.2;
+.gallery-item:hover .gallery-img-wrap::after {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.gallery-species {
-  font-style: italic;
-  font-size: 11px;
-  color: var(--warm-ivory);
-  margin-top: 4px;
+/* Explore Full Gallery Button (CTA) */
+.gallery-full-btn:hover {
+  background: var(--expedition-gold) !important;
+  color: var(--forest-black) !important;
+  box-shadow: 0 10px 30px rgba(197, 166, 106, 0.3);
+  transform: translateY(-2px);
 }
 
-/* Lightbox Modal */
+/* Lightbox Modal (Fine Art View) */
 .lightbox-modal {
   position: fixed;
   inset: 0;
-  z-index: 999;
-  background: rgba(8, 13, 9, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  z-index: 9999;
+  background: rgba(5, 7, 5, 0.96);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1725,8 +1922,9 @@ body.is-loaded .navbar {
   position: absolute;
   top: 30px;
   right: 40px;
-  font-size: 24px;
+  font-size: 20px;
   color: var(--warm-ivory);
+  background: transparent;
   cursor: pointer;
   width: 44px;
   height: 44px;
@@ -1744,87 +1942,97 @@ body.is-loaded .navbar {
   transform: rotate(90deg);
 }
 
-.lightbox-body {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 40px;
-  max-width: 1200px;
-  width: 100%;
-  background: linear-gradient(145deg, rgba(20, 27, 21, 0.98), rgba(10, 14, 11, 0.98));
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: var(--warm-ivory);
   border: 1px solid rgba(197, 166, 106, 0.3);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lightbox-nav:hover {
+  color: var(--expedition-gold);
+  border-color: var(--expedition-gold);
+  background: rgba(197, 166, 106, 0.1);
+}
+
+.lightbox-prev {
+  left: 30px;
+}
+
+.lightbox-next {
+  right: 30px;
+}
+
+.lightbox-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 1100px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 .lightbox-media {
   position: relative;
-  background: #000;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
 }
 
 .lightbox-media img {
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  max-height: 78vh;
   object-fit: contain;
-  max-height: 70vh;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+  display: block;
 }
 
 .lightbox-details {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.lightbox-tag {
-  color: var(--expedition-gold);
-  font-size: 9px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  text-transform: uppercase;
+  padding: 24px 0 0;
+  text-align: center;
 }
 
 .lightbox-details h3 {
   font-family: var(--font-display);
-  font-size: 36px;
-  margin: 12px 0 6px;
-  line-height: 1.1;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--warm-ivory);
+  margin: 0;
 }
 
-.lightbox-species {
-  font-style: italic;
-  font-size: 14px;
-  color: var(--expedition-gold);
-  margin-bottom: 20px;
-}
-
-.lightbox-desc {
-  color: rgba(240, 237, 230, 0.85);
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 30px;
-}
-
-.lightbox-cta {
-  display: inline-block;
-  padding: 14px 28px;
-  background: var(--expedition-gold);
-  color: var(--forest-black);
-  font-size: 10px;
-  font-weight: 700;
+.lightbox-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  text-align: center;
-  border-radius: 30px;
-  transition: all 0.3s ease;
+  color: var(--expedition-gold);
+  margin-top: 8px;
 }
 
-.lightbox-cta:hover {
-  background: #deb874;
-  box-shadow: 0 4px 20px rgba(197, 166, 106, 0.4);
+.lightbox-tag,
+.lightbox-species,
+.lightbox-desc,
+.lightbox-cta {
+  display: none !important;
 }
 
 /* ==================================================
@@ -2088,31 +2296,109 @@ body.is-loaded .navbar {
 .reviews-section {
   background: var(--forest-black);
   padding: 180px 8% 150px;
+  overflow: hidden;
 }
 
+.reviews-slider-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Horizontal Single-Row Scrollable Reviews Track */
 .reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 60px;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 28px;
+  padding: 14px 4px 28px;
+  margin-bottom: 0 !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--expedition-gold) rgba(255, 255, 255, 0.05);
+}
+
+.reviews-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.reviews-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+}
+
+.reviews-grid::-webkit-scrollbar-thumb {
+  background: var(--expedition-gold);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(197, 166, 106, 0.4);
 }
 
 .review-card {
-  background: linear-gradient(145deg, rgba(18, 25, 19, 0.8) 0%, rgba(10, 15, 11, 0.9) 100%);
-  border: 1px solid rgba(197, 166, 106, 0.2);
-  padding: 34px 28px;
+  flex: 0 0 400px !important;
+  min-width: 400px !important;
+  max-width: 400px !important;
+  scroll-snap-align: start;
+  background: linear-gradient(145deg, rgba(18, 25, 19, 0.85) 0%, rgba(10, 15, 11, 0.95) 100%);
+  border: 1px solid rgba(197, 166, 106, 0.22);
+  padding: 36px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-radius: 14px;
   transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .review-card:hover {
-  border-color: rgba(197, 166, 106, 0.6);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  border-color: rgba(197, 166, 106, 0.65);
+  transform: translateY(-5px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(197, 166, 106, 0.2);
+}
+
+.reviews-nav-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.reviews-nav-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 166, 106, 0.4);
+  background: rgba(14, 19, 15, 0.85);
+  color: var(--expedition-gold);
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.reviews-nav-btn:hover {
+  background: var(--expedition-gold);
+  color: var(--forest-black);
+  border-color: var(--expedition-gold);
+  transform: scale(1.08);
+  box-shadow: 0 0 22px rgba(197, 166, 106, 0.45);
+}
+
+.reviews-scroll-hint {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(216, 210, 194, 0.7);
 }
 
 .review-header {
@@ -2515,7 +2801,8 @@ body.is-loaded .navbar {
   }
 
   .gallery-mosaic {
-    grid-template-columns: repeat(2, 1fr);
+    columns: 2 280px;
+    column-gap: 20px;
   }
 
   .mentor-card {
@@ -2602,8 +2889,10 @@ body.is-loaded .navbar {
     padding: 34px 28px;
   }
 
-  .reviews-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .review-card {
+    flex: 0 0 340px !important;
+    min-width: 340px !important;
+    max-width: 340px !important;
   }
 
   .booking-layout {
@@ -2657,6 +2946,14 @@ body.is-loaded .navbar {
 }
 
 @media (max-width: 650px) {
+  .brand-logo {
+    height: 38px;
+  }
+
+  .navbar.is-scrolled .brand-logo {
+    height: 34px;
+  }
+
   .story-fg-scene {
     padding: 70px 5% 75px;
   }
@@ -2778,6 +3075,18 @@ body.is-loaded .navbar {
   }
 
   .story-stage-controls {
+    display: flex;
+    justify-content: center;
+    bottom: 20px;
+    left: 60px;
+    right: 60px;
+  }
+
+  .stage-scroll-indicator {
+    display: none;
+  }
+
+  .scene-scroll-note {
     display: none;
   }
 
@@ -2786,15 +3095,19 @@ body.is-loaded .navbar {
   }
 
   .gallery-mosaic {
-    grid-template-columns: 1fr;
+    columns: 1;
+    column-gap: 0;
   }
 
   .pillars-grid {
     grid-template-columns: 1fr;
   }
 
-  .reviews-grid {
-    grid-template-columns: 1fr;
+  .review-card {
+    flex: 0 0 84vw !important;
+    min-width: 84vw !important;
+    max-width: 84vw !important;
+    padding: 26px 20px;
   }
 
   .mentor-card {
