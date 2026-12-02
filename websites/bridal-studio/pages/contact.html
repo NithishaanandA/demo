@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Appointments | MIKKUS</title>
+  <meta name="description" content="Prepare a bridal appointment enquiry, jewellery rental enquiry, or general message for MIKKUS via WhatsApp or email.">
+  <meta property="og:title" content="Contact &amp; Appointments | MIKKUS">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <section class="page-hero-band">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumbs__sep">/</span>
+          <span aria-current="page">Contact &amp; Appointments</span>
+        </nav>
+        <span class="eyebrow">Private Concierge</span>
+        <h1 style="margin-top:0.5rem;">Contact &amp; Appointments</h1>
+        <p class="lead-text" style="max-width:62ch;margin-top:0.75rem;">
+          Prepare your bridal studio or jewellery rental enquiry below. Because this static site has no live backend, forms format your details cleanly for WhatsApp or email.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container grid grid-asymmetric" style="gap:clamp(2rem,5vw,4rem);align-items:start;">
+        <!-- Studio Info Placeholders -->
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div style="background:var(--color-white);border:1px solid var(--border-gold);padding:2rem;">
+            <span class="eyebrow" style="font-size:0.68rem;">Studio Information</span>
+            <h2 class="h3" style="margin-top:0.5rem;margin-bottom:1.25rem;">MIKKUS Atelier</h2>
+            <span class="placeholder-note" style="margin-bottom:1.25rem;">Editable placeholders — update in js/config.js</span>
+
+            <dl style="display:grid;gap:1rem;font-size:var(--text-sm);">
+              <div>
+                <dt class="form-label">Phone</dt>
+                <dd class="muted-text">[+91 00000 00000 — Editable Placeholder]</dd>
+              </div>
+              <div>
+                <dt class="form-label">WhatsApp</dt>
+                <dd class="muted-text">[+91 00000 00000 — Editable Placeholder]</dd>
+              </div>
+              <div>
+                <dt class="form-label">Email</dt>
+                <dd class="muted-text">hello@mikkus-bridal.example</dd>
+              </div>
+              <div>
+                <dt class="form-label">Studio Address</dt>
+                <dd class="muted-text">[Studio Street Address, City, State, PIN — Editable Placeholder]</dd>
+              </div>
+              <div>
+                <dt class="form-label">Business Hours</dt>
+                <dd class="muted-text">[By Appointment: Tue – Sun, 10:30 AM – 7:30 PM — Placeholder]</dd>
+              </div>
+              <div>
+                <dt class="form-label">Instagram</dt>
+                <dd class="muted-text">@mikkus.bridal.placeholder</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div style="background:var(--color-beige);border:1px solid var(--border-subtle);padding:2rem;text-align:center;">
+            <span class="eyebrow" style="justify-content:center;font-size:0.68rem;">Location Map</span>
+            <h3 class="h4" style="margin-top:0.5rem;margin-bottom:0.5rem;">Studio Map Placeholder</h3>
+            <p class="muted-text">Embed your verified Google Maps iframe here once the studio address is confirmed.</p>
+          </div>
+        </div>
+
+        <!-- Multi-Purpose Enquiry Forms -->
+        <div style="display:flex;flex-direction:column;gap:2.5rem;">
+          <!-- Form 1: Bridal Appointment -->
+          <form class="form-grid" data-enquiry-form data-enquiry-type="Bridal Studio Appointment" novalidate style="background:var(--color-white);padding:2rem;border:1px solid var(--border-subtle);">
+            <div>
+              <span class="eyebrow" style="font-size:0.68rem;">01 &bull; Studio Booking</span>
+              <h2 class="h3" style="margin-top:0.4rem;">Bridal Appointment Form</h2>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cApptName" class="form-label">Full Name *</label>
+                <input type="text" id="cApptName" name="Name" class="form-control" data-required="true">
+                <span class="form-error">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="cApptPhone" class="form-label">Phone / WhatsApp *</label>
+                <input type="tel" id="cApptPhone" name="Phone" class="form-control" data-required="true">
+                <span class="form-error">Please enter a valid number.</span>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cApptDate" class="form-label">Event Date *</label>
+                <input type="date" id="cApptDate" name="Event Date" class="form-control" data-required="true">
+                <span class="form-error">Please choose a date.</span>
+              </div>
+              <div class="form-group">
+                <label for="cApptLook" class="form-label">Occasion</label>
+                <select id="cApptLook" name="Occasion" class="form-control">
+                  <option value="Wedding / Muhurtham">Wedding / Muhurtham</option>
+                  <option value="Engagement">Engagement</option>
+                  <option value="Reception">Reception</option>
+                  <option value="Multi-Event Trousseau">Multi-Event Trousseau</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cApptNotes" class="form-label">Notes</label>
+              <textarea id="cApptNotes" name="Notes" class="form-control" placeholder="Preferred time, venue, or styling notes..."></textarea>
+            </div>
+            <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn--primary">Prepare Bridal Enquiry</button>
+          </form>
+
+          <!-- Form 2: Jewellery Rental Enquiry -->
+          <form class="form-grid" data-enquiry-form data-enquiry-type="Jewellery Rental Enquiry" novalidate style="background:var(--color-white);padding:2rem;border:1px solid var(--border-subtle);">
+            <div>
+              <span class="eyebrow" style="font-size:0.68rem;">02 &bull; Ornament Rental</span>
+              <h2 class="h3" style="margin-top:0.4rem;">Jewellery Rental Enquiry Form</h2>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cJewelName" class="form-label">Full Name *</label>
+                <input type="text" id="cJewelName" name="Name" class="form-control" data-required="true">
+                <span class="form-error">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="cJewelPhone" class="form-label">Phone / WhatsApp *</label>
+                <input type="tel" id="cJewelPhone" name="Phone" class="form-control" data-required="true">
+                <span class="form-error">Please enter a valid number.</span>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cJewelPiece" class="form-label">Jewellery Piece / Category *</label>
+                <input type="text" id="cJewelPiece" name="Jewellery Selection" class="form-control" data-required="true" placeholder="e.g. Aaradhya Temple Haram Set">
+                <span class="form-error">Please specify a piece or category.</span>
+              </div>
+              <div class="form-group">
+                <label for="cJewelDate" class="form-label">Rental Start Date *</label>
+                <input type="date" id="cJewelDate" name="Rental Date" class="form-control" data-required="true">
+                <span class="form-error">Please choose your date.</span>
+              </div>
+            </div>
+            <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn--whatsapp">Prepare Rental Enquiry</button>
+          </form>
+
+          <!-- Form 3: General Message -->
+          <form class="form-grid" data-enquiry-form data-enquiry-type="Customer Message" novalidate style="background:var(--color-white);padding:2rem;border:1px solid var(--border-subtle);">
+            <div>
+              <span class="eyebrow" style="font-size:0.68rem;">03 &bull; General Support</span>
+              <h2 class="h3" style="margin-top:0.4rem;">Send a Message</h2>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cMsgName" class="form-label">Name *</label>
+                <input type="text" id="cMsgName" name="Name" class="form-control" data-required="true">
+                <span class="form-error">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="cMsgEmail" class="form-label">Email *</label>
+                <input type="email" id="cMsgEmail" name="Email" class="form-control" data-required="true">
+                <span class="form-error">Please enter a valid email address.</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cMsgBody" class="form-label">Message *</label>
+              <textarea id="cMsgBody" name="Message" class="form-control" data-required="true"></textarea>
+              <span class="form-error">Please enter your message.</span>
+            </div>
+            <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn--secondary">Prepare Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+  <script src="../js/comparison.js" defer></script>
+  <script src="../js/filters.js" defer></script>
+  <script src="../js/gallery.js" defer></script>
+  <script src="../js/enquiry.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

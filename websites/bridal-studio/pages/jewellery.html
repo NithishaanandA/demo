@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Rental Catalogue | MIKKUS</title>
+  <meta name="description" content="Explore the MIKKUS bridal jewellery rental catalogue featuring Temple, Antique, Kundan, Polki, Engagement, and Reception jewellery sets.">
+  <meta property="og:title" content="Jewellery Rental Catalogue | MIKKUS">
+  <meta property="og:description" content="Filter, compare, and save curated bridal jewellery rentals for weddings, engagements, and receptions.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <section class="page-hero-band">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumbs__sep">/</span>
+          <span aria-current="page">Jewellery Catalogue</span>
+        </nav>
+        <span class="eyebrow">Curated Rental Wardrobe</span>
+        <h1 style="margin-top:0.5rem;">Bridal Jewellery Catalogue</h1>
+        <p class="lead-text" style="max-width:62ch;margin-top:0.75rem;">
+          Discover heirloom-inspired temple harams, kundan chokers, polki ensembles, and reception suites available for curated rental enquiries.
+        </p>
+        <p class="placeholder-note" style="margin-top:1rem;">
+          Illustrative sample rental prices are shown below. Final pricing and date availability are confirmed by MIKKUS upon enquiry.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory section--sm">
+      <div class="container">
+        <!-- Filter & Search Controls -->
+        <div style="background:var(--color-white);border:1px solid var(--border-subtle);padding:1.5rem;margin-bottom:2.5rem;">
+          <div class="grid grid-4" style="gap:1rem;">
+            <div class="form-group">
+              <label for="catalogueSearch" class="form-label">Search by Name</label>
+              <input type="search" id="catalogueSearch" class="form-control" placeholder="e.g. Temple, Kundan, Jhumka...">
+            </div>
+
+            <div class="form-group">
+              <label for="filterCategory" class="form-label">Category</label>
+              <select id="filterCategory" class="form-control">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterOccasion" class="form-label">Occasion</label>
+              <select id="filterOccasion" class="form-control">
+                <option value="all">All Occasions</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Engagement">Engagement</option>
+                <option value="Reception">Reception</option>
+                <option value="Contemporary">Contemporary</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterPrice" class="form-label">Sample Price Range</label>
+              <select id="filterPrice" class="form-control">
+                <option value="all">Any Price</option>
+                <option value="under-3000">Under ₹3,000</option>
+                <option value="3000-5000">₹3,000 – ₹5,000</option>
+                <option value="above-5000">Above ₹5,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border-subtle);">
+            <span class="muted-text" id="catalogueCount" aria-live="polite">Loading catalogue...</span>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <label for="sortCatalogue" class="form-label" style="margin:0;">Sort</label>
+              <select id="sortCatalogue" class="form-control" style="width:auto;min-width:190px;min-height:40px;padding:0.45rem 0.85rem;">
+                <option value="featured">Curated Order</option>
+                <option value="newest">Newest Arrivals</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+              <button type="button" id="resetFiltersBtn" class="btn btn--secondary btn--sm">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-3" id="catalogueGrid"></div>
+
+        <!-- Empty State -->
+        <div id="catalogueEmpty" style="display:none;text-align:center;padding:4rem 1rem;border:1px dashed var(--border-gold);background:var(--color-white);">
+          <h2 class="h3" style="margin-bottom:0.5rem;">No matching jewellery found</h2>
+          <p class="muted-text" style="margin-bottom:1.5rem;">Try adjusting your category, occasion, or search term.</p>
+          <button type="button" onclick="document.getElementById('resetFiltersBtn').click()" class="btn btn--primary btn--sm">Show All Pieces</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true" role="dialog" aria-label="Jewellery Quick View">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="quickViewClose" aria-label="Close quick view">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+  <script src="../js/comparison.js" defer></script>
+  <script src="../js/filters.js" defer></script>
+  <script src="../js/gallery.js" defer></script>
+  <script src="../js/enquiry.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

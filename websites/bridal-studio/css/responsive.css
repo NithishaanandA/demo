@@ -1,0 +1,100 @@
+/* ==========================================================================
+   MIKKUS | Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-asymmetric,
+  .grid-asymmetric-reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    height: 68px;
+  }
+
+  .site-header--transparent {
+    top: 30px;
+  }
+
+  .brand-logo__text {
+    font-size: 1.35rem;
+    letter-spacing: 0.22em;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .announcement-bar {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding-block: 0.5rem;
+  }
+
+  .jewellery-card__quick-bar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .compare-bar {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    justify-content: space-between;
+  }
+
+  .floating-actions {
+    right: 1rem;
+    bottom: 4.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn--inline-mobile {
+    width: auto;
+  }
+}

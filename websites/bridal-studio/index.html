@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-root=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIKKUS | Luxury Bridal Studio &amp; Jewellery Rental</title>
+  <meta name="description" content="MIKKUS is a luxury bridal beauty studio and curated bridal jewellery rental house offering South Indian, temple, kundan, polki, engagement, and reception collections.">
+  <meta property="og:title" content="MIKKUS | Luxury Bridal Studio &amp; Jewellery Rental">
+  <meta property="og:description" content="Your Story. Your Beauty. Your Forever. Explore bespoke bridal styling and curated heirloom jewellery rentals.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="./assets/images/hero/hero-bridal.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="is-home">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <span class="page-loader__wordmark">MIKKUS</span>
+    <div class="page-loader__line"></div>
+  </div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <!-- 3-6. Full-Screen Cinematic Bridal Hero -->
+    <section class="hero-cinematic" aria-label="MIKKUS Bridal Campaign">
+      <div class="hero-cinematic__media">
+        <img
+          src="./assets/images/hero/hero-bridal.jpg"
+          alt="Bride adorned in traditional silk and heirloom gold jewellery by MIKKUS"
+          class="hero-cinematic__img"
+          width="1600"
+          height="1067"
+        >
+      </div>
+      <div class="hero-cinematic__scrim" aria-hidden="true"></div>
+
+      <div class="container hero-cinematic__content">
+        <div>
+          <span class="eyebrow hero-eyebrow" style="color:var(--color-champagne);">Bridal Beauty &middot; Jewellery &middot; Celebrations</span>
+          <h1 class="hero-title">
+            <span class="split-line"><span class="split-line__inner">Your Story.</span></span>
+            <span class="split-line"><span class="split-line__inner">Your Beauty.</span></span>
+            <span class="split-line"><span class="split-line__inner italic-accent">Your Forever.</span></span>
+          </h1>
+          <p class="hero-subtitle">
+            Elegance for your forever. Bespoke bridal artistry and curated heirloom jewellery rentals, united in one serene luxury atelier.
+          </p>
+          <div class="hero-ctas">
+            <a href="./pages/bridal-studio.html" class="btn btn--gold btn--magnetic">Explore Bridal Studio</a>
+            <a href="./pages/jewellery.html" class="btn btn--light-outline btn--magnetic">Explore Jewellery</a>
+          </div>
+        </div>
+
+        <div class="hero-aside">
+          <div class="hero-float-label">Curated Temple, Kundan &amp; Polki Rentals</div>
+          <div class="scroll-indicator" aria-hidden="true">
+            <span>Scroll</span>
+            <div class="scroll-indicator__line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Brand Introduction -->
+    <section class="section section--ivory">
+      <div class="container grid grid-asymmetric" style="gap:clamp(2.5rem,5vw,5rem);">
+        <div class="editorial-overlap" data-anim="image-reveal">
+          <div class="img-frame aspect-portrait">
+            <img src="./assets/images/bridal/bridal-editorial-1.jpg" alt="Editorial Indian bride wearing layered gold necklaces" loading="lazy" width="900" height="1200">
+          </div>
+          <div class="img-frame aspect-square editorial-overlap__secondary" data-parallax="-24">
+            <img src="./assets/images/jewellery/jewel-kundan-choker.jpg" alt="Close-up of Kundan bridal choker with pearl drops" loading="lazy" width="600" height="600">
+          </div>
+        </div>
+
+        <div data-anim="text-reveal">
+          <span class="eyebrow">The House of MIKKUS</span>
+          <h2 style="margin-top:0.75rem;">Elegance Woven Into Every Moment.</h2>
+          <hr class="gold-divider">
+          <p class="lead-text" style="margin-bottom:1.25rem;">
+            MIKKUS brings together refined bridal beauty artistry and an elevated jewellery rental wardrobe under one cohesive vision—so every drape, brushstroke, and ornament feels effortlessly harmonious.
+          </p>
+          <p class="muted-text" style="margin-bottom:2rem;">
+            Whether you are planning a sacred South Indian muhurtham, a sunlit engagement, or a candlelit reception, our stylists guide you from look curation to final ornament fitting by private appointment.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a href="./pages/about.html" class="btn btn--secondary">Our Philosophy</a>
+            <a href="./pages/contact.html" class="btn-link" style="align-self:center;">Request Private Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Bridal Studio Services Preview -->
+    <section class="section section--beige">
+      <div class="container">
+        <div class="section-header section-header--split" data-anim="text-reveal">
+          <div>
+            <span class="eyebrow">Bridal Atelier</span>
+            <h2 style="margin-top:0.75rem;">Bridal Studio Services</h2>
+          </div>
+          <a href="./pages/bridal-studio.html" class="btn-link">View All Bridal Services</a>
+        </div>
+
+        <div class="grid grid-3" data-anim="stagger-group">
+          <article class="service-card">
+            <div class="img-frame aspect-editorial" data-cursor="Explore">
+              <img src="./assets/images/services/service-makeup.jpg" alt="Luxury bridal makeup artistry" loading="lazy" width="800" height="1000">
+            </div>
+            <div class="service-card__body">
+              <span class="eyebrow" style="font-size:0.68rem;">Muhurtham &amp; Wedding</span>
+              <h3 class="h4">Signature Bridal Makeup</h3>
+              <p class="muted-text">Luminous, skin-first bridal artistry tailored for natural daylight, stage lighting, and long-wear comfort.</p>
+              <a href="./pages/bridal-studio.html#packages" class="btn-link" style="margin-top:auto;">Explore Packages</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="img-frame aspect-editorial" data-cursor="Explore">
+              <img src="./assets/images/services/service-hair.jpg" alt="Traditional South Indian bridal hairstyling with jasmine" loading="lazy" width="800" height="1000">
+            </div>
+            <div class="service-card__body">
+              <span class="eyebrow" style="font-size:0.68rem;">Hair &amp; Saree Draping</span>
+              <h3 class="h4">Bridal Hairstyling &amp; Drape</h3>
+              <p class="muted-text">Sculpted temple braids adorned with fresh jasmine, rakodi placements, and precision Kanjeevaram silk pleating.</p>
+              <a href="./pages/bridal-studio.html#packages" class="btn-link" style="margin-top:auto;">Explore Hairstyling</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="img-frame aspect-editorial" data-cursor="Explore">
+              <img src="./assets/images/bridal/bridal-reception.jpg" alt="Evening reception bridal styling and diamond-cut jewellery" loading="lazy" width="800" height="1000">
+            </div>
+            <div class="service-card__body">
+              <span class="eyebrow" style="font-size:0.68rem;">Engagement &amp; Reception</span>
+              <h3 class="h4">Contemporary Event Styling</h3>
+              <p class="muted-text">Soft-glam engagement looks and modern reception silhouettes paired seamlessly with statement jewellery.</p>
+              <a href="./pages/bridal-studio.html#packages" class="btn-link" style="margin-top:auto;">Book Styling Enquiry</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Featured Jewellery Collections -->
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-header section-header--split" data-anim="text-reveal">
+          <div>
+            <span class="eyebrow">Curated Edits</span>
+            <h2 style="margin-top:0.75rem;">Featured Jewellery Collections</h2>
+          </div>
+          <a href="./pages/collections.html" class="btn-link">All Six Collections</a>
+        </div>
+
+        <div class="grid grid-3" data-anim="stagger-group">
+          <a href="./pages/jewellery.html?collection=royal-bridal" class="collection-card" data-cursor="Explore">
+            <div class="collection-card__media">
+              <img src="./assets/images/bridal/bridal-traditional.jpg" alt="Royal Bridal Collection" loading="lazy" width="800" height="1000">
+            </div>
+            <div class="collection-card__content">
+              <p class="collection-card__eyebrow">Signature Muhurtham</p>
+              <h3 class="collection-card__title">Royal Bridal Collection</h3>
+              <p class="collection-card__desc">Layered chokers, rani haars, and regal bridal suites.</p>
+              <span class="btn-link" style="color:var(--color-gold);">Explore Collection</span>
+            </div>
+          </a>
+
+          <a href="./pages/jewellery.html?collection=south-indian-traditional" class="collection-card" data-cursor="Explore">
+            <div class="collection-card__media">
+              <img src="./assets/images/collections/collection-south-indian.jpg" alt="Traditional South Indian Collection" loading="lazy" width="800" height="1000">
+            </div>
+            <div class="collection-card__content">
+              <p class="collection-card__eyebrow">Sacred Heritage</p>
+              <h3 class="collection-card__title">South Indian Collection</h3>
+              <p class="collection-card__desc">Kasu mala, temple harams, and oddiyanam belts.</p>
+              <span class="btn-link" style="color:var(--color-gold);">Explore Collection</span>
+            </div>
+          </a>
+
+          <a href="./pages/jewellery.html?collection=engagement-collection" class="collection-card" data-cursor="Explore">
+            <div class="collection-card__media">
+              <img src="./assets/images/bridal/bridal-engagement.jpg" alt="Engagement and Reception Collection" loading="lazy" width="800" height="1000">
+            </div>
+            <div class="collection-card__content">
+              <p class="collection-card__eyebrow">Luminous Evenings</p>
+              <h3 class="collection-card__title">Engagement &amp; Reception</h3>
+              <p class="collection-card__desc">Delicate polki, rose-gold, and evening statement sets.</p>
+              <span class="btn-link" style="color:var(--color-gold);">Explore Collection</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Featured Jewellery Products -->
+    <section class="section section--beige">
+      <div class="container">
+        <div class="section-header section-header--split" data-anim="text-reveal">
+          <div>
+            <span class="eyebrow">Rental Wardrobe</span>
+            <h2 style="margin-top:0.75rem;">Featured Jewellery Pieces</h2>
+            <p class="muted-text" style="margin-top:0.5rem;">Illustrative sample rental rates shown — final availability and quotes are confirmed upon enquiry.</p>
+          </div>
+          <a href="./pages/jewellery.html" class="btn btn--primary">Browse Full Catalogue</a>
+        </div>
+
+        <div class="grid grid-4" id="homeFeaturedJewellery" data-anim="stagger-group">
+          <!-- Populated dynamically by js/main.js from MIKKUS_PRODUCTS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Signature Bridal Looks -->
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-header section-header--center" data-anim="text-reveal">
+          <span class="eyebrow">Editorial Lookbook</span>
+          <h2>Signature Bridal Looks</h2>
+          <p class="lead-text">Thoughtfully paired makeup, hairstyling, and heirloom jewellery for every ceremony on your wedding calendar.</p>
+        </div>
+
+        <div class="grid grid-3" data-anim="stagger-group">
+          <article class="look-card">
+            <div class="img-frame aspect-portrait" data-cursor="View">
+              <img src="./assets/images/bridal/bridal-traditional.jpg" alt="Traditional Muhurtham Bridal Look" loading="lazy" width="800" height="1067">
+            </div>
+            <div class="look-card__caption">
+              <div>
+                <span class="muted-text">Ceremony</span>
+                <h3 class="h4">The Sacred Muhurtham</h3>
+              </div>
+              <a href="./pages/gallery.html" class="btn-link">Gallery</a>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="img-frame aspect-portrait" data-cursor="View">
+              <img src="./assets/images/bridal/bridal-engagement.jpg" alt="Engagement Bridal Look" loading="lazy" width="800" height="1067">
+            </div>
+            <div class="look-card__caption">
+              <div>
+                <span class="muted-text">Ceremony</span>
+                <h3 class="h4">Pastel Engagement Grace</h3>
+              </div>
+              <a href="./pages/gallery.html" class="btn-link">Gallery</a>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="img-frame aspect-portrait" data-cursor="View">
+              <img src="./assets/images/bridal/bridal-reception.jpg" alt="Reception Bridal Look" loading="lazy" width="800" height="1067">
+            </div>
+            <div class="look-card__caption">
+              <div>
+                <span class="muted-text">Ceremony</span>
+                <h3 class="h4">Candlelit Reception</h3>
+              </div>
+              <a href="./pages/gallery.html" class="btn-link">Gallery</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Jewellery Rental Process Preview -->
+    <section class="section section--blush">
+      <div class="container">
+        <div class="section-header section-header--split" data-anim="text-reveal">
+          <div>
+            <span class="eyebrow">Seamless Experience</span>
+            <h2 style="margin-top:0.75rem;">How Jewellery Rental Works</h2>
+          </div>
+          <a href="./pages/rental-process.html" class="btn-link">Full 8-Step Rental Guide</a>
+        </div>
+
+        <div class="grid grid-4" data-anim="stagger-group">
+          <div class="process-step">
+            <span class="process-step__num">01</span>
+            <h3 class="h4">Discover &amp; Save</h3>
+            <p class="muted-text">Browse the catalogue by category or occasion and save favourites to your personal wishlist.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">02</span>
+            <h3 class="h4">Compare Up to 3</h3>
+            <p class="muted-text">Place shortlisted sets side by side to compare included ornaments, deposits, and sample rates.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">03</span>
+            <h3 class="h4">WhatsApp Enquiry</h3>
+            <p class="muted-text">Share your event dates directly with our stylists to check availability and confirm rental terms.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">04</span>
+            <h3 class="h4">Collect &amp; Shine</h3>
+            <p class="muted-text">Complete booking with MIKKUS, collect or arrange delivery, and return according to agreed terms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Why Choose MIKKUS -->
+    <section class="section section--dark">
+      <div class="container grid grid-asymmetric" style="gap:clamp(2rem,5vw,4rem);">
+        <div data-anim="text-reveal">
+          <span class="eyebrow">The MIKKUS Standard</span>
+          <h2 style="margin-top:0.75rem;">Why Brides Choose MIKKUS</h2>
+          <hr class="gold-divider">
+          <p class="lead-text" style="margin-bottom:2rem;">
+            One cohesive luxury house where bridal beauty and jewellery curation work in harmony—eliminating mismatched tones and last-minute ornament stress.
+          </p>
+          <a href="./pages/contact.html" class="btn btn--gold">Schedule a Consultation</a>
+        </div>
+
+        <div class="grid grid-2" data-anim="stagger-group">
+          <div style="padding:1.5rem;border:1px solid rgba(216,189,145,0.28);">
+            <h3 class="h4" style="color:var(--color-gold);margin-bottom:0.5rem;">Cohesive Styling</h3>
+            <p class="muted-text">Makeup undertones, saree draping, and jewellery finishes planned together as one look.</p>
+          </div>
+          <div style="padding:1.5rem;border:1px solid rgba(216,189,145,0.28);">
+            <h3 class="h4" style="color:var(--color-gold);margin-bottom:0.5rem;">Curated Craftsmanship</h3>
+            <p class="muted-text">Hand-selected temple, kundan, polki, and contemporary sets inspected before every rental.</p>
+          </div>
+          <div style="padding:1.5rem;border:1px solid rgba(216,189,145,0.28);">
+            <h3 class="h4" style="color:var(--color-gold);margin-bottom:0.5rem;">Transparent Terms</h3>
+            <p class="muted-text">Clear rental duration, security deposit, and care guidelines shared upfront prior to booking.</p>
+          </div>
+          <div style="padding:1.5rem;border:1px solid rgba(216,189,145,0.28);">
+            <h3 class="h4" style="color:var(--color-gold);margin-bottom:0.5rem;">Personal Assistance</h3>
+            <p class="muted-text">Direct WhatsApp and studio guidance for brides, mothers, and wedding families.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. Bridal Gallery Preview -->
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-header section-header--split" data-anim="text-reveal">
+          <div>
+            <span class="eyebrow">Visual Archive</span>
+            <h2 style="margin-top:0.75rem;">Bridal Gallery Preview</h2>
+          </div>
+          <a href="./pages/gallery.html" class="btn-link">Open Full Gallery</a>
+        </div>
+
+        <div class="grid grid-4" data-anim="stagger-group">
+          <a href="./pages/gallery.html" class="img-frame aspect-portrait" data-cursor="View">
+            <img src="./assets/images/jewellery/jewel-temple-haram.jpg" alt="Temple haram bridal jewellery detail" loading="lazy" width="600" height="800">
+          </a>
+          <a href="./pages/gallery.html" class="img-frame aspect-portrait" data-cursor="View">
+            <img src="./assets/images/bridal/bridal-editorial-1.jpg" alt="Bridal portrait with layered necklaces" loading="lazy" width="600" height="800">
+          </a>
+          <a href="./pages/gallery.html" class="img-frame aspect-portrait" data-cursor="View">
+            <img src="./assets/images/jewellery/jewel-jhumka-pair.jpg" alt="Gold bridal jhumka earring close-up" loading="lazy" width="600" height="800">
+          </a>
+          <a href="./pages/gallery.html" class="img-frame aspect-portrait" data-cursor="View">
+            <img src="./assets/images/jewellery/jewel-kasu-mala.jpg" alt="Traditional temple jewellery detail" loading="lazy" width="600" height="800">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. Customer Testimonials (Illustrative Placeholders) -->
+    <section class="section section--beige">
+      <div class="container">
+        <div class="section-header section-header--center" data-anim="text-reveal">
+          <span class="eyebrow">Client Notes</span>
+          <h2>Words From Our Brides</h2>
+          <span class="placeholder-note">Sample testimonial placeholders — replace with verified client reviews before launch</span>
+        </div>
+
+        <div class="testimonial-slider" aria-live="polite">
+          <div class="testimonial-slide is-active">
+            <blockquote class="testimonial-quote">
+              &ldquo;[Sample Placeholder] Having my muhurtham makeup and temple haram curated together made the entire wedding morning calm, cohesive, and effortless.&rdquo;
+            </blockquote>
+            <p class="eyebrow" style="justify-content:center;">[Bride Name — Placeholder] &bull; Muhurtham Styling &amp; Rental</p>
+          </div>
+          <div class="testimonial-slide">
+            <blockquote class="testimonial-quote">
+              &ldquo;[Sample Placeholder] Comparing three polki sets online and confirming availability over WhatsApp saved our family so much time during wedding prep.&rdquo;
+            </blockquote>
+            <p class="eyebrow" style="justify-content:center;">[Client Name — Placeholder] &bull; Engagement Jewellery Rental</p>
+          </div>
+          <div class="testimonial-slide">
+            <blockquote class="testimonial-quote">
+              &ldquo;[Sample Placeholder] The reception styling felt luminous and timeless, and the statement necklace photographed beautifully under evening lights.&rdquo;
+            </blockquote>
+            <p class="eyebrow" style="justify-content:center;">[Bride Name — Placeholder] &bull; Reception Look</p>
+          </div>
+
+          <div class="testimonial-controls">
+            <button type="button" class="icon-pill-btn" id="testimonialPrev" aria-label="Previous testimonial">
+              <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+            </button>
+            <button type="button" class="icon-pill-btn" id="testimonialNext" aria-label="Next testimonial">
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. Instagram / Social Gallery -->
+    <section class="section section--ivory section--sm">
+      <div class="container">
+        <div class="section-header section-header--split" style="margin-bottom:2rem;">
+          <div>
+            <span class="eyebrow">Journal &amp; Social</span>
+            <h3 style="margin-top:0.5rem;">Follow @mikkus.bridal.placeholder</h3>
+          </div>
+          <a href="./pages/contact.html" class="btn-link">Connect With Us</a>
+        </div>
+
+        <div class="ig-grid">
+          <a href="./pages/gallery.html" class="img-frame aspect-square"><img src="./assets/images/hero/hero-bridal.jpg" alt="MIKKUS Bridal Highlight 1" loading="lazy" width="400" height="400"></a>
+          <a href="./pages/gallery.html" class="img-frame aspect-square"><img src="./assets/images/jewellery/jewel-kundan-choker.jpg" alt="MIKKUS Jewellery Highlight 2" loading="lazy" width="400" height="400"></a>
+          <a href="./pages/gallery.html" class="img-frame aspect-square"><img src="./assets/images/services/service-makeup.jpg" alt="MIKKUS Makeup Highlight 3" loading="lazy" width="400" height="400"></a>
+          <a href="./pages/gallery.html" class="img-frame aspect-square"><img src="./assets/images/jewellery/jewel-temple-haram.jpg" alt="MIKKUS Temple Jewellery Highlight 4" loading="lazy" width="400" height="400"></a>
+          <a href="./pages/gallery.html" class="img-frame aspect-square"><img src="./assets/images/bridal/bridal-reception.jpg" alt="MIKKUS Reception Look Highlight 5" loading="lazy" width="400" height="400"></a>
+          <a href="./pages/gallery.html" class="img-frame aspect-square"><img src="./assets/images/jewellery/jewel-jhumka-pair.jpg" alt="MIKKUS Jhumkas Highlight 6" loading="lazy" width="400" height="400"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. Appointment and Enquiry CTA -->
+    <section class="section section--blush">
+      <div class="container container--narrow" style="text-align:center;" data-anim="text-reveal">
+        <span class="eyebrow" style="justify-content:center;">Begin Your Journey</span>
+        <h2 style="margin-top:0.75rem;margin-bottom:1rem;">Reserve Your Bridal Consultation</h2>
+        <p class="lead-text" style="margin-bottom:2rem;">
+          Share your ceremony dates, preferred jewellery styles, or bridal studio requirements. Our team will assist you directly via WhatsApp or appointment.
+        </p>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;">
+          <a href="./pages/contact.html" class="btn btn--primary btn--magnetic">Prepare Appointment Enquiry</a>
+          <a href="./pages/jewellery.html" class="btn btn--secondary">Explore Jewellery Catalogue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true" role="dialog" aria-label="Jewellery Quick View">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="quickViewClose" aria-label="Close quick view">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="./js/config.js" defer></script>
+  <script src="./js/products.js" defer></script>
+  <script src="./js/navigation.js" defer></script>
+  <script src="./js/wishlist.js" defer></script>
+  <script src="./js/comparison.js" defer></script>
+  <script src="./js/filters.js" defer></script>
+  <script src="./js/gallery.js" defer></script>
+  <script src="./js/enquiry.js" defer></script>
+  <script src="./js/animations.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

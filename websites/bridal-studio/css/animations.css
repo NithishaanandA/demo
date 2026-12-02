@@ -1,0 +1,117 @@
+/* ==========================================================================
+   MIKKUS | Motion, Reveals & Transitions
+   ========================================================================== */
+
+/* Page Transition Veil */
+.page-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background-color: var(--color-ivory);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-editorial);
+}
+
+.page-transition-veil.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Split Text Line & Word Masks */
+.split-line {
+  display: block;
+  overflow: hidden;
+}
+
+.split-line__inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Editorial Image Reveal Mask */
+.reveal-mask {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-mask img {
+  will-change: transform, clip-path;
+}
+
+/* Subtle Hero Scroll Indicator */
+.scroll-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.85);
+}
+
+.scroll-indicator__line {
+  width: 1px;
+  height: 44px;
+  background: rgba(250, 247, 242, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-indicator__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: var(--color-gold);
+  animation: scrollDrop 2.2s var(--ease-editorial) infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+/* Wishlist Heart Pulse */
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.is-popping {
+  animation: heartPop 0.38s var(--ease-editorial);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scroll-indicator__line::after {
+    animation: none;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}

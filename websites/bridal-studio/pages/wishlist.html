@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Wishlist | MIKKUS</title>
+  <meta name="description" content="Review your saved MIKKUS bridal jewellery rental pieces, move items to comparison, or enquire directly on WhatsApp.">
+  <meta property="og:title" content="Saved Wishlist | MIKKUS">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <section class="page-hero-band">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumbs__sep">/</span>
+            <span aria-current="page">Wishlist</span>
+          </nav>
+          <span class="eyebrow">Personal Shortlist</span>
+          <h1 style="margin-top:0.5rem;">Saved Jewellery Wishlist</h1>
+          <p class="lead-text" style="margin-top:0.5rem;">Keep track of your favourite pieces, compare shortlisted sets, or enquire about all saved items at once.</p>
+        </div>
+
+        <div id="wishlistActionsBar" style="display:none;gap:0.75rem;flex-wrap:wrap;">
+          <a href="#" id="wishlistEnquireAll" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">Enquire All on WhatsApp</a>
+          <button type="button" id="wishlistClearBtn" class="btn btn--secondary btn--sm">Clear Wishlist</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory section--sm">
+      <div class="container">
+        <div class="grid grid-3" id="wishlistGrid"></div>
+
+        <div id="wishlistEmpty" style="display:none;text-align:center;padding:4rem 1.5rem;border:1px dashed var(--border-gold);background:var(--color-white);">
+          <h2 class="h3" style="margin-bottom:0.65rem;">Your wishlist is currently empty</h2>
+          <p class="muted-text" style="max-width:46ch;margin:0 auto 1.5rem;">
+            Tap the heart icon on any piece in our jewellery catalogue to save it here for later.
+          </p>
+          <a href="./jewellery.html" class="btn btn--primary">Browse Jewellery Catalogue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true" role="dialog" aria-label="Jewellery Quick View">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="quickViewClose" aria-label="Close quick view">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+  <script src="../js/comparison.js" defer></script>
+  <script src="../js/filters.js" defer></script>
+  <script src="../js/gallery.js" defer></script>
+  <script src="../js/enquiry.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

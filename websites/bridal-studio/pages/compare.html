@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Jewellery | MIKKUS</title>
+  <meta name="description" content="Compare up to three MIKKUS bridal jewellery rental pieces side by side on rental rate, deposit, duration, occasion, and included ornaments.">
+  <meta property="og:title" content="Compare Jewellery | MIKKUS">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <section class="page-hero-band">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumbs__sep">/</span>
+            <span aria-current="page">Compare Jewellery</span>
+          </nav>
+          <span class="eyebrow">Side-by-Side Curation</span>
+          <h1 style="margin-top:0.5rem;">Compare Jewellery Pieces</h1>
+          <p class="lead-text" style="margin-top:0.5rem;">Compare up to three shortlisted sets across included ornaments, duration, and illustrative rates.</p>
+        </div>
+        <button type="button" id="compareClearBtn" class="btn btn--secondary btn--sm" style="display:none;">Clear Comparison</button>
+      </div>
+    </section>
+
+    <section class="section section--ivory section--sm">
+      <div class="container">
+        <div id="compareTableWrap"></div>
+
+        <div id="compareEmpty" style="display:none;text-align:center;padding:4rem 1.5rem;border:1px dashed var(--border-gold);background:var(--color-white);">
+          <h2 class="h3" style="margin-bottom:0.65rem;">Your comparison tray is empty</h2>
+          <p class="muted-text" style="max-width:48ch;margin:0 auto 1.5rem;">
+            Select the scale icon on any jewellery piece in our catalogue to compare up to three sets side by side.
+          </p>
+          <a href="./jewellery.html" class="btn btn--primary">Explore Jewellery Catalogue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+  <script src="../js/comparison.js" defer></script>
+  <script src="../js/filters.js" defer></script>
+  <script src="../js/gallery.js" defer></script>
+  <script src="../js/enquiry.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridal Gallery | MIKKUS</title>
+  <meta name="description" content="Explore the MIKKUS editorial bridal gallery featuring bridal makeup, traditional South Indian looks, engagement, reception, and jewellery close-ups.">
+  <meta property="og:title" content="Bridal Gallery | MIKKUS">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <section class="page-hero-band">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumbs__sep">/</span>
+          <span aria-current="page">Bridal Gallery</span>
+        </nav>
+        <span class="eyebrow">Visual Archive</span>
+        <h1 style="margin-top:0.5rem;">Editorial Bridal Gallery</h1>
+        <p class="lead-text" style="max-width:62ch;margin-top:0.75rem;">
+          A curated lookbook of bridal makeup, traditional silk drapes, reception silhouettes, and intricate jewellery artistry.
+        </p>
+
+        <div class="filter-pills" style="margin-top:1.75rem;" role="group" aria-label="Gallery category filters">
+          <button type="button" class="filter-pill is-active" data-gallery-filter="all">All Looks</button>
+          <button type="button" class="filter-pill" data-gallery-filter="traditional">Traditional</button>
+          <button type="button" class="filter-pill" data-gallery-filter="makeup">Bridal Makeup</button>
+          <button type="button" class="filter-pill" data-gallery-filter="engagement">Engagement</button>
+          <button type="button" class="filter-pill" data-gallery-filter="reception">Reception</button>
+          <button type="button" class="filter-pill" data-gallery-filter="jewellery">Jewellery Close-Ups</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory section--sm">
+      <div class="container">
+        <div class="masonry-grid" id="masonryGallery">
+          <figure class="masonry-item" data-gallery-item data-category="traditional" data-caption="Sacred Muhurtham — Traditional Silk &amp; Layered Gold">
+            <button type="button" data-cursor="View" aria-label="Open image: Sacred Muhurtham">
+              <img src="../assets/images/hero/hero-bridal.jpg" alt="Traditional Indian bride in silk saree and gold jewellery" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="jewellery" data-caption="Temple Heritage — Antique Gold Haram &amp; Kemp Craft">
+            <button type="button" data-cursor="View" aria-label="Open image: Temple Heritage Haram">
+              <img src="../assets/images/jewellery/jewel-temple-haram.jpg" alt="Temple gold haram jewellery close-up" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="makeup" data-caption="Luminous Skin-First Bridal Artistry">
+            <button type="button" data-cursor="View" aria-label="Open image: Bridal Makeup">
+              <img src="../assets/images/services/service-makeup.jpg" alt="Indian bridal makeup close-up" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="engagement" data-caption="Pastel Engagement — Soft Dewy Radiance">
+            <button type="button" data-cursor="View" aria-label="Open image: Engagement Look">
+              <img src="../assets/images/bridal/bridal-engagement.jpg" alt="Engagement bridal portrait" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="jewellery" data-caption="Royal Kundan Choker &amp; Pearl Drops">
+            <button type="button" data-cursor="View" aria-label="Open image: Kundan Choker">
+              <img src="../assets/images/jewellery/jewel-kundan-choker.jpg" alt="Kundan bridal choker close-up" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="reception" data-caption="Candlelit Reception — Diamond-Cut Statement Suite">
+            <button type="button" data-cursor="View" aria-label="Open image: Reception Look">
+              <img src="../assets/images/bridal/bridal-reception.jpg" alt="Reception bridal look with diamond necklace" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="traditional" data-caption="South Indian Bridal Hairstyling &amp; Drape">
+            <button type="button" data-cursor="View" aria-label="Open image: Bridal Hairstyling">
+              <img src="../assets/images/services/service-hair.jpg" alt="South Indian bridal hairstyling" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="jewellery" data-caption="Sculpted Gold Bridal Jhumkas">
+            <button type="button" data-cursor="View" aria-label="Open image: Bridal Jhumkas">
+              <img src="../assets/images/jewellery/jewel-jhumka-pair.jpg" alt="Gold jhumka earring close-up" loading="lazy">
+            </button>
+          </figure>
+          <figure class="masonry-item" data-gallery-item data-category="makeup" data-caption="Editorial Bridal Portrait — Layered Gold">
+            <button type="button" data-cursor="View" aria-label="Open image: Editorial Bridal Portrait">
+              <img src="../assets/images/bridal/bridal-editorial-1.jpg" alt="Editorial Indian bridal portrait" loading="lazy">
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="modal-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-label="Image Lightbox">
+    <div style="position:relative;max-width:1000px;width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <button type="button" id="lightboxClose" class="modal-close" aria-label="Close lightbox" style="top:-0.5rem;right:0;">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div style="display:flex;align-items:center;gap:1rem;width:100%;justify-content:center;">
+        <button type="button" id="lightboxPrev" class="icon-pill-btn" aria-label="Previous image">
+          <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+        </button>
+        <img id="lightboxImage" src="" alt="" style="max-height:78vh;max-width:82vw;object-fit:contain;border:1px solid var(--border-gold);background:var(--color-espresso);">
+        <button type="button" id="lightboxNext" class="icon-pill-btn" aria-label="Next image">
+          <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <p id="lightboxCaption" style="color:var(--color-ivory);font-family:var(--font-serif);font-size:1.35rem;text-align:center;"></p>
+    </div>
+  </div>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+  <script src="../js/comparison.js" defer></script>
+  <script src="../js/filters.js" defer></script>
+  <script src="../js/gallery.js" defer></script>
+  <script src="../js/enquiry.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

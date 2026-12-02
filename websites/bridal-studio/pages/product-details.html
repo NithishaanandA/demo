@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery Details | MIKKUS</title>
+  <meta name="description" content="View detailed photographs, included pieces, illustrative rental rates, care notes, and WhatsApp enquiry options for MIKKUS bridal jewellery.">
+  <meta property="og:title" content="Jewellery Details | MIKKUS">
+  <meta property="og:type" content="product">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <div id="site-header-slot"></div>
+
+  <main id="mainContent">
+    <section class="section section--ivory section--sm" id="productDetailsRoot">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumbs__sep">/</span>
+          <a href="./jewellery.html">Jewellery</a>
+          <span class="breadcrumbs__sep">/</span>
+          <span id="pdBreadcrumbName" aria-current="page">Jewellery Details</span>
+        </nav>
+
+        <div class="pd-layout">
+          <!-- Gallery -->
+          <div>
+            <div class="img-frame aspect-portrait" style="border:1px solid var(--border-subtle);">
+              <img id="pdMainImage" src="../assets/images/jewellery/jewel-temple-haram.jpg" alt="Selected jewellery piece">
+            </div>
+            <div class="pd-thumbs" id="pdThumbs"></div>
+          </div>
+
+          <!-- Product Info -->
+          <div style="display:flex;flex-direction:column;gap:1.1rem;">
+            <span class="eyebrow" id="pdCategory">Category</span>
+            <h1 class="h2" id="pdName">Loading Jewellery...</h1>
+            <p class="lead-text" id="pdDescription" style="font-size:var(--text-base);"></p>
+
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.25rem;background:var(--color-white);border:1px solid var(--border-gold);">
+              <div>
+                <span class="form-label">Rental Price (Illustrative)</span>
+                <p class="h3" id="pdPrice" style="margin-top:0.2rem;">—</p>
+              </div>
+              <div>
+                <span class="form-label">Security Deposit (Illustrative)</span>
+                <p class="h3" id="pdDeposit" style="margin-top:0.2rem;">—</p>
+              </div>
+              <div>
+                <span class="form-label">Rental Duration</span>
+                <p id="pdDuration" style="margin-top:0.2rem;font-weight:500;">—</p>
+              </div>
+              <div>
+                <span class="form-label">Occasion Suitability</span>
+                <p id="pdOccasion" style="margin-top:0.2rem;font-weight:500;">—</p>
+              </div>
+            </div>
+
+            <div class="placeholder-note">
+              Availability Status: <span id="pdAvailability">Enquiry Required</span> — Live calendar sync is not active; please enquire for your event date.
+            </div>
+
+            <div>
+              <h2 class="form-label" style="margin-bottom:0.5rem;">Included Jewellery Items</h2>
+              <ul id="pdIncludedItems" style="display:grid;gap:0.35rem;padding-left:1.1rem;list-style:disc;color:var(--color-espresso-soft);font-size:var(--text-sm);"></ul>
+            </div>
+
+            <div>
+              <h2 class="form-label" style="margin-bottom:0.4rem;">Care Instructions &amp; Rental Notes</h2>
+              <p id="pdCare" class="muted-text"></p>
+              <p class="muted-text" style="margin-top:0.4rem;">
+                See <a href="./rental-policy.html" class="btn-link" style="font-size:0.7rem;">Rental Terms &amp; Policies</a> for full deposit, return, and care placeholders.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="pdEventDate" class="form-label">Preferred Event Date (Included in Enquiry)</label>
+              <input type="date" id="pdEventDate" class="form-control">
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;">
+              <a href="#" id="pdWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp" style="flex:1;min-width:220px;">
+                Enquire on WhatsApp
+              </a>
+              <a href="./contact.html" class="btn btn--primary" style="flex:1;min-width:200px;">
+                Request Booking
+              </a>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="button" id="pdWishlistBtn" class="btn btn--secondary btn--sm" style="flex:1;">
+                <i data-lucide="heart" style="width:16px;height:16px;"></i>
+                Save to Wishlist
+              </button>
+              <button type="button" id="pdCompareBtn" class="btn btn--secondary btn--sm" style="flex:1;">
+                <i data-lucide="scale" style="width:16px;height:16px;"></i>
+                Add to Compare
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Jewellery -->
+    <section class="section section--beige">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">You May Also Love</span>
+            <h2 style="margin-top:0.5rem;">Related Jewellery</h2>
+          </div>
+          <a href="./jewellery.html" class="btn-link">Back to Catalogue</a>
+        </div>
+        <div class="grid grid-3" id="pdRelatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+  <script src="../js/comparison.js" defer></script>
+  <script src="../js/filters.js" defer></script>
+  <script src="../js/gallery.js" defer></script>
+  <script src="../js/enquiry.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
